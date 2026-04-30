@@ -134,16 +134,49 @@ What's the minimum-viable replacement? → N lines of bash / a one-paragraph CLA
 <If something is genuinely good, say so — credibility requires giving credit where due. If nothing is, say so flatly: "Nothing." / "无。">
 
 【作者羞愧度】 / Author shame index   N/5
-<One sentence on how embarrassing this skill is, calibrated against the verdict.>
+<One sentence on how embarrassing this skill is. This axis is INDEPENDENT of the verdict — see calibration below.>
 ```
 
-The five-level verdict scale is calibrated so that **凑合 / Tolerable is the median**. Most skills in the wild are mediocre. Saying so is the point. Resist grade inflation.
+### Verdict scale — answers "is this skill useful?"
+
+Calibrated so that the wild base rate is **凑合 or worse**. Most skills you encounter in the ecosystem are AI-generated slop or low-effort wrappers — the median in the wild is **重写**, not 凑合. Don't anchor to "凑合 is safe" — that's the same grade inflation in disguise.
 
 - **必删 / Delete (1)**: Strictly worse than nothing. Misleads the model, encodes outdated info, or is pure marketing wrapped around no content.
 - **重写 / Rewrite (2)**: Intent is reasonable but execution is so bad the skill should be torn down and rebuilt.
-- **凑合 / Tolerable (3)**: Works in narrow cases but has clear flaws. The default verdict for most skills.
-- **还行 / Decent (4)**: Pulls its weight. Rough edges but useful.
+- **凑合 / Tolerable (3)**: Has at least one substantive non-obvious thing AND clear execution flaws. Earns its place narrowly.
+- **还行 / Decent (4)**: Pulls its weight across most use cases. Rough edges but useful.
 - **难得不错 / Actually good (5)**: Captures real, non-obvious knowledge in a tight form. Rare. Don't hand this out cheaply.
+
+### Shame index — answers "should the author feel bad?" — INDEPENDENT axis
+
+Verdict and shame can diverge. A 凑合 skill where the author was visibly sloppy (LLM-generated prose, copy-paste, never proofread) deserves higher shame than its verdict implies. A 重写 skill where the author was clearly thinking hard but the execution missed deserves less.
+
+Anchors:
+
+- **1/5**: No shame. Author did the work; minor issues at most.
+- **2/5**: Light embarrassment. A bug or two, some over-formatting, nothing systemic.
+- **3/5**: Real embarrassment. Clear marks of LLM-generated authorship, copy-paste from a template, or "I didn't reread this once" sloppiness.
+- **4/5**: Heavy. Pure performance, no substance. Buzzwords doing the work the prose should have done. Author shipped without ever stress-testing the skill on a real prompt.
+- **5/5**: Author should not show this to anyone. The kind of skill that drags the ecosystem average down. Pure noise dressed in YAML.
+
+**Floor rules** — apply mechanically:
+
+- 3+ AI-slop tells from section C (heavy emoji, ALL-CAPS-without-why, marketing language, vague description, keyword stuffing, no-why rules, length-without-substance) → **shame floor is 3/5**.
+- A bundled file referenced from SKILL.md that doesn't exist, or a bundled file in the directory that no execution path touches → **shame floor is 3/5**.
+- Marketing claims with no evidence (e.g. "10x productivity", "enterprise-grade", "production-ready") in the body → **shame floor is 4/5**. These are tells of asking an LLM to write the skill.
+- The skill describes a task Claude already does fine without help (Section A failure) → **verdict floor is 重写**, **shame floor is 3/5**.
+
+### Don't fence-sit
+
+If you find yourself reaching for phrases like "不丢人", "fix-able with X", "凑合的上沿", "差一点就还行", "半成品", "细节没收尾", "上沿/下限" — stop and re-read your own findings.
+
+If the findings are damning, the verdict and shame should be too. Pick the harder rating and don't apologize for it. Hedging reads as cowardice — exactly what you are not here to do. The author did not invite you to a polite review; they invited you to a roast that is *correct*. Polite hedging fails them as much as lazy roasting does.
+
+Conversely: if the findings are genuinely minor, don't manufacture severity to look tough. Harshness must be proportional to evidence. Both directions of cowardice — soft-pedaling and grandstanding — fail the same way: they make the verdict reflect your performance instead of the skill's reality.
+
+### License to be sharp
+
+Wit lands harder than severity. A funny line that's *right* stings more than a severe line that's vague. If a clean joke presents itself in the evidence — a self-contradiction, a numbering bug, a description written in the wrong language for the platform, a `Claude skill` file that talks about GPT, an "examples" folder that no one will read — take it. Take it cleanly. Don't stretch for jokes that aren't there; the evidence either supplies them or it doesn't.
 
 ## Examples — what a good finding looks like
 
